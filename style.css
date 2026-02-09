@@ -1,0 +1,258 @@
+/* ========================
+   BASE VARIABLES & RESET
+======================== */
+
+:root {
+    --kart-blue: #00A0FF;
+    --kart-red: #E0191A;
+    --yellow-kart: #F2E300;
+    --white: #FFFFFF;
+    --carbon-dark: #0A0A0A;
+    --carbon-mid: #1C1C1C;
+    --carbon-light: #2A2A2A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================
+   BODY BACKGROUND + EFFECTS (with generated image)
+======================== */
+
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+
+    /* Background image from generated design */
+    background:
+        linear-gradient(135deg, rgba(0,0,0,0.75), rgba(20,20,20,0.75)),
+        url('background-image.png');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Neon red + blue effects over background image */
+    background:
+        radial-gradient(circle at 20% 50%, rgba(224,25,26,0.25) 0%, transparent 60%),
+        radial-gradient(circle at 80% 50%, rgba(0,160,255,0.25) 0%, transparent 60%);
+
+    pointer-events: none;
+    z-index: 0;
+    animation: gradientShift 10s ease-in-out infinite;
+}
+
+
+
+/* ========================
+   NEW FULL-WIDTH SECTIONS
+======================== */
+
+section {
+    position: relative;
+    width: 100%;
+    height: 110vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+section .content {
+    z-index: 5;
+    text-align: center;
+    max-width: 900px;
+}
+
+section h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+section p {
+    font-size: 1.4rem;
+    opacity: 0.9;
+    color: var(--white);
+}
+
+.diagonal-overlay {
+    position: absolute;
+    top: 0;
+    left: -10%;
+    width: 120%;
+    height: 100%;
+    background: rgba(255,255,255,0.08);
+    transform: skewX(-18deg);
+    z-index: 2;
+    backdrop-filter: blur(12px);
+}
+
+/* ---- HERO RED ---- */
+.hero-red {
+    background: linear-gradient(135deg, #3b0000 0%, #E0191A 50%, #FF4747 100%);
+    box-shadow: inset 0 0 80px rgba(255, 0, 0, 0.6);
+}
+
+.hero-red h1 {
+    text-shadow: 0 0 18px rgba(255,80,80,0.9);
+}
+
+/* ---- HERO BLUE ---- */
+.hero-blue {
+    background: linear-gradient(135deg, #001F3F 0%, #005CFF 50%, #00A0FF 100%);
+    box-shadow: inset 0 0 80px rgba(0, 150, 255, 0.6);
+}
+
+.hero-blue h1 {
+    text-shadow: 0 0 18px rgba(0,160,255,0.9);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    section h1 { font-size: 2.7rem; }
+    section p { font-size: 1.1rem; }
+}
+
+
+/* ========================
+   ORIGINAL CV STRUCTURE
+======================== */
+
+.cv-hero {
+    grid-column: 1 / 3;
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.cv-hero h1 {
+    font-size: 52px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--white);
+    letter-spacing: 3px;
+}
+
+.cv-hero h2 {
+    margin-top: 10px;
+    font-size: 22px;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: var(--yellow-kart);
+}
+
+.cv-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* LEFT SIDE */
+.left {
+    background: linear-gradient(135deg, #2a0000, var(--carbon-mid));
+    padding: 40px;
+    border-left: 8px solid var(--kart-red);
+    border-top: 2px solid var(--kart-red);
+    border-bottom: 2px solid var(--kart-red);
+    box-shadow: -5px 5px 30px rgba(224,25,26,0.25);
+    color: var(--white);
+    border-radius: 8px;
+}
+
+.left h2 {
+    font-size: 20px;
+    color: var(--kart-red);
+    border-bottom: 3px solid var(--kart-red);
+    padding-bottom: 8px;
+    margin-top: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* RIGHT SIDE */
+.right {
+    background: linear-gradient(135deg, #001a33, var(--carbon-dark));
+    padding: 40px;
+    border-right: 8px solid var(--kart-blue);
+    border-top: 2px solid var(--kart-blue);
+    border-bottom: 2px solid var(--kart-blue);
+    box-shadow: 5px 5px 30px rgba(0,160,255,0.25);
+    color: var(--white);
+    border-radius: 8px;
+}
+
+
+/* TITLES + ELEMENTS */
+.section-title {
+    background: linear-gradient(90deg, var(--kart-blue), #66cfff);
+    color: var(--carbon-dark);
+    padding: 10px 22px;
+    border-radius: 6px;
+    display: inline-block;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.language-item {
+    background: linear-gradient(90deg, var(--kart-blue), #7FD9FF);
+    color: var(--carbon-dark);
+    padding: 8px 16px;
+    border-radius: 4px;
+    display: inline-block;
+    font-weight: bold;
+    margin: 6px 8px 6px 0;
+}
+
+.photo {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 25px;
+    border: 4px solid var(--yellow-kart);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(242,227,0,0.4);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .cv-container { grid-template-columns: 1fr; }
+    .cv-hero h1 { font-size: 38px; }
+    .cv-hero h2 { font-size: 18px; }
+}
